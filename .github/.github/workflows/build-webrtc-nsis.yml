@@ -1,0 +1,54 @@
+name: Build WebRTC NSIS Installer
+
+on:
+  workflow_dispatch:
+    inputs:
+      app_name:
+        description: 'Название приложения'
+        required: true
+        default: 'WebRTC Interview - Ramazan'
+      author_name:
+        description: 'Автор приложения'
+        required: true
+        default: 'Жумабеков Рамазан'
+      tag_name:
+        description: 'Тег релиза (например, v1.0.0)'
+        required: true
+        default: 'v1.0.0'
+
+jobs:
+  build-nsis:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: webrtc-interview
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm ci && npm install --no-save electron electron-builder
+
+      - name: Build Vite app
+        run: npm run build
+
+      - name: Build NSIS installer
+        run: >
+          npx electron-builder --win nsis
+          --config.productName="${{ github.event.inputs.app_name }}"
+          --config.extraMetadata.author="${{ github.event.inputs.author_name }}"
+
+      - name: Upload installer to GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.inputs.tag_name }}
+          name: "${{ github.event.inputs.app_name }} (${{ github.event.inputs.tag_name }})"
+          files: webrtc-interview/release/*.exe
