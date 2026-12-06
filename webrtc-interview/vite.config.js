@@ -1,20 +1,11 @@
-"author": "Жумабеков Рамазан",
-  "main": "electron/main.cjs",
-  "build": {
-    "appId": "com.ramazan.webrtc.interview",
-    "productName": "WebRTC Interview - Ramazan",
-    "directories": {
-      "output": "release"
-    },
-    "files": [
-      "docs/**/*",
-      "electron/**/*"
-    ],
-    "win": {
-      "target": "nsis"
-    },
-    "nsis": {
-      "oneClick": false,
-      "allowToChangeInstallationDirectory": true
-    }
-  }
+import react from '@vitejs/plugin-react'
+import { defineConfig } from 'vite'
+
+export default defineConfig({
+  plugins: [react()],
+  base: './',
+  build: {
+    outDir: 'docs',
+    emptyOutDir: true,
+  },
+})
