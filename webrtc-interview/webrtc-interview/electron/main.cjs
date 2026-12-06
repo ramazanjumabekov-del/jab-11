@@ -15,7 +15,7 @@ function createWindow() {
     callback(permission === 'media');
   });
 
-  win.loadFile(path.join(__dirname, '../dist/index.html'));
+  win.loadFile(path.join(__dirname, '../docs/index.html'));
 }
 
 app.whenReady().then(createWindow);
